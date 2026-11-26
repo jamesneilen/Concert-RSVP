@@ -1,3 +1,5 @@
+import { CONCERT_START, getFlyerCountdown } from '../src/utils/flyerCountdown.js';
+
 export function page(body: string) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performer flyer studio · St. Cletus Christmas Concert</title>
 <style>
@@ -19,6 +21,9 @@ export const editor = `<h1 id="heading">Who Am I?</h1><div id="layout"><section>
 <script>
 const $=id=>document.getElementById(id);
 const canvas=$('poster'), ctx=canvas.getContext('2d');
+const concertStart=Date.parse(${JSON.stringify(CONCERT_START)});
+const countdownFor=(${getFlyerCountdown.toString()});
+let countdown='';
 let registration=null, saving=false;
 let portrait=null, selection=0, file=null, download=null, revision=0;
 const samples={};
@@ -56,6 +61,7 @@ function quoteLines(text){
   return rows;
 }
 function render(){
+  countdown=countdownFor(concertStart-Date.now());
   $('create').disabled=true;$('create').hidden=false;
   const version=++revision;file=null;download=null;$('save').disabled=true;$('share').hidden=true;
   ctx.fillStyle='#3c0818';ctx.fillRect(0,0,1080,1350);
@@ -84,6 +90,11 @@ function render(){
   ctx.fillStyle='#680b24';
   ctx.beginPath();ctx.roundRect(40,409,219,276,22);ctx.fill();
   ['SUN','27 DEC','2026','1:00 PM'].forEach((text,i)=>line(text,[475,547,605,659][i],[61,54,54,43][i],'#fff3dc','900','center',150,198));
+  if(countdown){
+    ctx.fillStyle='#390814';
+    ctx.beginPath();ctx.roundRect(40,697,219,56,12);ctx.fill();
+    line(countdown,733,27,'#f7d26e','900','center',150,199);
+  }
   line(group?'WHO ARE WE?':'WHO AM I?',784,44,'#eac05b','800');line(($('performer').value.trim()||(group?'Choir name':'Your name')).toUpperCase(),900,110,'#fff3dc','900');
   line(role||'Concert role',980,68,'#eac05b','800');
   const rows=quoteLines($('moment').value);rows.forEach((t,i)=>line(t,1010+(i+.7)*Math.min(40,112/rows.length),34,'#fff2dc','400'));
@@ -142,4 +153,10 @@ $('photo').onchange=async()=>{
 $('save').onclick=()=>{if(!download)return;const url=URL.createObjectURL(download.blob),link=document.createElement('a');link.href=url;link.download=download.name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
 $('share').onclick=async()=>{if(file)try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')$('notice').textContent='Sharing is unavailable. Download the flyer to share it.'}};
 render();
+function refreshCountdown(){
+  if(countdownFor(concertStart-Date.now())!==countdown)render();
+}
+setInterval(refreshCountdown,1000);
+window.addEventListener('pageshow',refreshCountdown);
+document.addEventListener('visibilitychange',refreshCountdown);
 </script>`;

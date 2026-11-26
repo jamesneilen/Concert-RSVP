@@ -3,6 +3,13 @@ import { INITIAL_PATRON, PATRON_TIERS, SAMPLE_AVATARS } from '../data/concertDat
 import type { PatronPassData } from '../data/concertData';
 import { submitRsvpToSpreadsheet } from '../services/rsvpRegistryService';
 import { exportFlyerPng } from '../utils/exportFlyer';
+import { CONCERT_START, getFlyerCountdown } from '../utils/flyerCountdown';
+
+const concertStart = Date.parse(CONCERT_START);
+
+function currentCountdown() {
+  return getFlyerCountdown(concertStart - Date.now());
+}
 
 export function RsvpBragPassSection({ formData, setFormData }: {
   formData: PatronPassData;
@@ -15,11 +22,24 @@ export function RsvpBragPassSection({ formData, setFormData }: {
   const [notice, setNotice] = useState('');
   const [exportAttempt, setExportAttempt] = useState(0);
   const [exportError, setExportError] = useState(false);
-  const [download, setDownload] = useState<{ guest: PatronPassData; url: string; file: File } | null>(null);
+  const [countdown, setCountdown] = useState(currentCountdown);
+  const [download, setDownload] = useState<{ guest: PatronPassData; countdown: string; url: string; file: File } | null>(null);
   const flyerCardRef = useRef<HTMLDivElement>(null);
   const saving = useRef(false);
   const pendingCode = useRef('');
-  const ready = !isProcessingPhoto && download?.guest === formData ? download : null;
+  const ready = !isProcessingPhoto && download?.guest === formData && download.countdown === countdown ? download : null;
+
+  useEffect(() => {
+    const refresh = () => setCountdown(currentCountdown());
+    const interval = window.setInterval(refresh, 1000);
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('pageshow', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
 
   function editRegistration(fields: Partial<PatronPassData>) {
     setFormData(previous => ({ ...previous, ...fields, confirmedAt: undefined }));
@@ -66,11 +86,11 @@ export function RsvpBragPassSection({ formData, setFormData }: {
       if (cancelled) return;
       const file = new File([blob], 'St_Cletus_' + formData.fullName.replace(/[^\p{L}\p{N}-]+/gu, '_') + '.png', { type: 'image/png' });
       url = URL.createObjectURL(file);
-      setDownload({ guest: formData, url, file });
+      setDownload({ guest: formData, countdown, url, file });
     }
     prepare(card).catch(() => { if (!cancelled) setExportError(true); });
     return () => { cancelled = true; if (url) URL.revokeObjectURL(url); };
-  }, [formData, exportAttempt, isProcessingPhoto]);
+  }, [formData, exportAttempt, isProcessingPhoto, countdown]);
 
   async function share() {
     if (!ready) return;
@@ -240,6 +260,15 @@ export function RsvpBragPassSection({ formData, setFormData }: {
                     </g>
                   </svg>
                 </>
+              )}
+              {countdown && (
+                <svg viewBox="0 0 800 1000" className="pointer-events-none absolute inset-0 h-full w-full"
+                  role="img" aria-label={countdown} fontFamily="Arial, Helvetica, sans-serif">
+                  <rect x="30" y="517" width="162" height="42" rx="9" fill="#390814" />
+                  <text x="111" y="544" textAnchor="middle" fontSize="20" fontWeight="900" fill="#f7d26e">
+                    {countdown}
+                  </text>
+                </svg>
               )}
               {formData.fullName.trim() && (
                 <div className="absolute inset-x-[6%] bottom-[40%] text-center">
