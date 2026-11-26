@@ -23,6 +23,7 @@ export function RsvpBragPassSection({ formData, setFormData }: {
   const [exportAttempt, setExportAttempt] = useState(0);
   const [exportError, setExportError] = useState(false);
   const [countdown, setCountdown] = useState(currentCountdown);
+  const [count, countdownUnit, countdownSuffix] = countdown.split(' ');
   const [download, setDownload] = useState<{ guest: PatronPassData; countdown: string; url: string; file: File } | null>(null);
   const flyerCardRef = useRef<HTMLDivElement>(null);
   const saving = useRef(false);
@@ -264,10 +265,12 @@ export function RsvpBragPassSection({ formData, setFormData }: {
               {countdown && (
                 <svg viewBox="0 0 800 1000" className="pointer-events-none absolute inset-0 h-full w-full"
                   role="img" aria-label={countdown} fontFamily="Arial, Helvetica, sans-serif">
-                  <rect x="30" y="517" width="162" height="42" rx="9" fill="#390814" />
-                  <text x="111" y="544" textAnchor="middle" fontSize="20" fontWeight="900" fill="#f7d26e">
-                    {countdown}
-                  </text>
+                  <rect x="608" y="303" width="162" height="204" rx="16" fill="#390814" />
+                  <g textAnchor="middle" fontWeight="900" fill="#f7d26e">
+                    <text x="689" y="398" fontSize="77">{count}</text>
+                    <text x="689" y="446" fontSize="30" fill="#fff3dc">{countdownUnit}</text>
+                    <text x="689" y="480" fontSize="19">{countdownSuffix}</text>
+                  </g>
                 </svg>
               )}
               {formData.fullName.trim() && (

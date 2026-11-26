@@ -92,8 +92,11 @@ function render(){
   ['SUN','27 DEC','2026','1:00 PM'].forEach((text,i)=>line(text,[475,547,605,659][i],[61,54,54,43][i],'#fff3dc','900','center',150,198));
   if(countdown){
     ctx.fillStyle='#390814';
-    ctx.beginPath();ctx.roundRect(40,697,219,56,12);ctx.fill();
-    line(countdown,733,27,'#f7d26e','900','center',150,199);
+    const [count, unit, suffix]=countdown.split(' ');
+    ctx.beginPath();ctx.roundRect(821,409,219,276,22);ctx.fill();
+    line(count,538,104,'#f7d26e','900','center',930,190);
+    line(unit,602,40,'#fff3dc','900','center',930,190);
+    line(suffix,648,26,'#f7d26e','900','center',930,190);
   }
   line(group?'WHO ARE WE?':'WHO AM I?',784,44,'#eac05b','800');line(($('performer').value.trim()||(group?'Choir name':'Your name')).toUpperCase(),900,110,'#fff3dc','900');
   line(role||'Concert role',980,68,'#eac05b','800');
