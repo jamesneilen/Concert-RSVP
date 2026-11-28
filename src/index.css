@@ -166,3 +166,21 @@ button:disabled { cursor:wait; opacity:.6; }
 @media(max-width:380px) { .concert-rsvp .fields { grid-template-columns:minmax(0,1fr); gap:0; } }
 
 @media (forced-colors:active) { .concert-rsvp select { appearance:auto; background-image:none; padding-right:.75rem; } }
+
+.countdown-campaign { background:#f5ebdd; color:#352720; padding:clamp(2.5rem,6vw,6rem) clamp(1.25rem,5vw,4rem); scroll-margin-top:100px; }
+.countdown-campaign-layout { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,6vw,6rem); align-items:center; }
+.countdown-campaign-eyebrow { font-size:.75rem; text-transform:uppercase; letter-spacing:.18em; color:#780015; font-weight:700; margin-bottom:1.2rem; }
+.countdown-campaign h2 { font:500 clamp(2.7rem,4.5vw,4.6rem)/1.08 var(--font-serif); letter-spacing:-.035em; color:#780015; margin-bottom:1.6rem; }
+.countdown-campaign-copy > p:not(.countdown-campaign-eyebrow):not(.countdown-campaign-note) { max-width:40ch; line-height:1.8; margin-top:1rem; }
+.countdown-campaign-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem; }
+.countdown-campaign-actions a, .countdown-campaign-actions button { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:48px; padding:.8rem 1.1rem; border:1px solid #780015; border-radius:.35rem; color:#780015; font-size:.85rem; font-weight:700; cursor:pointer; }
+.countdown-campaign-actions .countdown-download { background:#780015; color:#fff6e8; }
+.countdown-campaign-actions a:hover, .countdown-campaign-actions button:hover { background:#620010; color:#fff6e8; }
+.countdown-campaign :focus-visible { outline:2px solid #780015; outline-offset:4px; }
+.countdown-campaign-note { font-size:.7rem; line-height:1.7; color:#6d5c4e; margin-top:1rem; }
+.countdown-campaign-art { min-width:0; margin:0; box-shadow:0 16px 50px #4c261d24; background:#f5ebdd; }
+.countdown-campaign-art canvas { display:block; width:100%; height:auto; aspect-ratio:4/5; }
+@media(max-width:760px) {
+  .countdown-campaign-layout { grid-template-columns:minmax(0,1fr); }
+  .countdown-campaign-art { max-width:500px; width:100%; margin:0 auto; }
+}
