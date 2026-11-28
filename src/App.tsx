@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { CountdownFlyerSection } from './components/CountdownFlyerSection';
 import { RepertoireSection } from './components/RepertoireSection';
 import { RsvpBragPassSection } from './components/RsvpBragPassSection';
 import { LogisticsAndVenue } from './components/LogisticsAndVenue';
@@ -43,6 +44,8 @@ export default function App() {
       <main className="w-full flex-grow">
         {/* Monumental Hero Section with Countdown & Cathedral Backing */}
         <Hero />
+
+        <CountdownFlyerSection />
 
         {/* Central RSVP Portal with Live Custom Brag Pass Flyer Generator & PNG Exporter */}
         <RsvpBragPassSection

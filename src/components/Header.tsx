@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Church, Sparkles, User, Volume2, VolumeX, Menu, X, Ticket, Calendar, Music, MapPin } from 'lucide-react';
+import { Church, Sparkles, User, Volume2, VolumeX, Menu, X, Ticket, Calendar, Music, MapPin, Download } from 'lucide-react';
 import { sacredAudio } from '../utils/audioSynth';
 
 interface HeaderProps {
@@ -10,7 +10,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onOpenRsvp, onOpenPassModal }) => {
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<'hero-section' | 'program-section' | 'rsvp-portal' | 'venue-section'>('hero-section');
+  const [activeSection, setActiveSection] = useState<'hero-section' | 'countdown-flyer' | 'program-section' | 'rsvp-portal' | 'venue-section'>('hero-section');
 
   useEffect(() => {
     const unsub = sacredAudio.init((playing) => {
@@ -21,7 +21,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRsvp, onOpenPassModal }) =
 
   // Track active section as user scrolls
   useEffect(() => {
-    const sectionIds = ['hero-section', 'program-section', 'rsvp-portal', 'venue-section'];
+    const sectionIds = ['hero-section', 'countdown-flyer', 'rsvp-portal', 'program-section', 'venue-section'];
     const handleScroll = () => {
       const scrollPos = window.scrollY + 140;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -108,7 +108,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRsvp, onOpenPassModal }) =
         </a>
 
         {/* Desktop links */}
-        <nav className="hidden xl:flex items-center gap-8 text-[13px] tracking-wider uppercase font-semibold">
+        <nav className="hidden xl:flex items-center gap-4 text-[12px] tracking-wider uppercase font-semibold">
+          <a href="#countdown-flyer" onClick={(e) => scrollToSection('countdown-flyer', e)}
+            className={`pb-1 border-b-2 transition-all ${activeSection === 'countdown-flyer' ? 'text-[#e9c349] border-[#e9c349]' : 'text-[#e2bebc] border-transparent hover:text-[#dfe4de]'}`}>
+            Daily Flyer
+          </a>
           <a
             href="#hero-section"
             onClick={(e) => scrollToSection('hero-section', e)}
@@ -231,6 +235,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRsvp, onOpenPassModal }) =
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
         <div className="xl:hidden bg-[#101412] border-b border-[#e9c349]/30 px-4 sm:px-6 py-5 flex flex-col gap-3 text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-2xl animate-in slide-in-from-top-2">
+          <a href="#countdown-flyer" onClick={(e) => scrollToSection('countdown-flyer', e)}
+            className={`flex items-center gap-2.5 py-2 border-b border-[#313632] ${activeSection === 'countdown-flyer' ? 'text-[#e9c349]' : 'text-[#dfe4de]'}`}>
+            <Download className="w-4 h-4 text-[#e9c349]" />
+            <span>Download Daily Flyer</span>
+          </a>
           <a
             href="#hero-section"
             onClick={(e) => scrollToSection('hero-section', e)}
